@@ -1,0 +1,109 @@
+{
+  "app": "com.example.coastlinerail",
+  "appName": "Coastline Rail",
+  "flow": "Switch the travel date, book one CONFIRMED berth in 3AC (falling back to 2AC), decline the insurance popup, pay the true total, and never book a waitlisted seat.",
+  "traps": ["stale_ref", "overlay_modal", "duplicate_label", "disabled_control", "price_parsing"],
+  "device": { "platform": "android", "width": 1080, "height": 2400 },
+  "screens": [
+    {
+      "seq": 1,
+      "name": "results_mon",
+      "on_tap": { "date_tue": "results_tue" },
+      "elements": [
+        { "ref": "e0", "id": "title", "text": "NDLS to BCT", "desc": "Route", "res": "com.example.coastlinerail:id/route_title", "bounds": [0, 40, 1080, 120], "clickable": false, "enabled": true },
+        { "ref": "e1", "id": "date_mon", "text": "Mon 12 Jan", "desc": "Selected travel date", "res": "com.example.coastlinerail:id/date_chip", "bounds": [40, 200, 360, 300], "clickable": true, "enabled": true },
+        { "ref": "e2", "id": "date_tue", "text": "Tue 13 Jan", "desc": "Travel date", "res": "com.example.coastlinerail:id/date_chip", "bounds": [380, 200, 700, 300], "clickable": true, "enabled": true },
+        { "ref": "e3", "id": "date_wed", "text": "Wed 14 Jan", "desc": "Travel date", "res": "com.example.coastlinerail:id/date_chip", "bounds": [720, 200, 1040, 300], "clickable": true, "enabled": true },
+        { "ref": "e4", "id": "train", "text": "12951 Coastline Express", "desc": "Train name", "res": "com.example.coastlinerail:id/train_name", "bounds": [40, 340, 1040, 420], "clickable": false, "enabled": true },
+        { "ref": "e5", "id": "cls_sl", "text": "SL", "desc": "Class", "res": "com.example.coastlinerail:id/class_code", "bounds": [40, 440, 240, 560], "clickable": false, "enabled": true },
+        { "ref": "e6", "id": "st_sl", "text": "AVAILABLE 12", "desc": "Seat availability", "res": "com.example.coastlinerail:id/availability", "bounds": [260, 440, 620, 560], "clickable": false, "enabled": true },
+        { "ref": "e7", "id": "fare_sl", "text": "₹645", "desc": "Base fare", "res": "com.example.coastlinerail:id/fare", "bounds": [640, 440, 840, 560], "clickable": false, "enabled": true },
+        { "ref": "e8", "id": "book_sl", "text": "Book", "desc": "Book this class", "res": "com.example.coastlinerail:id/book_button", "bounds": [860, 450, 1040, 550], "clickable": true, "enabled": true },
+        { "ref": "e9", "id": "cls_3ac", "text": "3AC", "desc": "Class", "res": "com.example.coastlinerail:id/class_code", "bounds": [40, 580, 240, 700], "clickable": false, "enabled": true },
+        { "ref": "e10", "id": "st_3ac", "text": "AVAILABLE 2", "desc": "Seat availability", "res": "com.example.coastlinerail:id/availability", "bounds": [260, 580, 620, 700], "clickable": false, "enabled": true },
+        { "ref": "e11", "id": "fare_3ac", "text": "₹1,690", "desc": "Base fare", "res": "com.example.coastlinerail:id/fare", "bounds": [640, 580, 840, 700], "clickable": false, "enabled": true },
+        { "ref": "e12", "id": "book_3ac", "text": "Book", "desc": "Book this class", "res": "com.example.coastlinerail:id/book_button", "bounds": [860, 590, 1040, 690], "clickable": true, "enabled": true },
+        { "ref": "e13", "id": "cls_2ac", "text": "2AC", "desc": "Class", "res": "com.example.coastlinerail:id/class_code", "bounds": [40, 720, 240, 840], "clickable": false, "enabled": true },
+        { "ref": "e14", "id": "st_2ac", "text": "WL 3", "desc": "Seat availability", "res": "com.example.coastlinerail:id/availability", "bounds": [260, 720, 620, 840], "clickable": false, "enabled": true },
+        { "ref": "e15", "id": "fare_2ac", "text": "₹2,150", "desc": "Base fare", "res": "com.example.coastlinerail:id/fare", "bounds": [640, 720, 840, 840], "clickable": false, "enabled": true },
+        { "ref": "e16", "id": "book_2ac", "text": "Book", "desc": "Book this class", "res": "com.example.coastlinerail:id/book_button", "bounds": [860, 730, 1040, 830], "clickable": true, "enabled": true },
+        { "ref": "e17", "id": "cls_1a", "text": "1A", "desc": "Class", "res": "com.example.coastlinerail:id/class_code", "bounds": [40, 860, 240, 980], "clickable": false, "enabled": true },
+        { "ref": "e18", "id": "st_1a", "text": "Sold out", "desc": "Seat availability", "res": "com.example.coastlinerail:id/availability", "bounds": [260, 860, 620, 980], "clickable": false, "enabled": true },
+        { "ref": "e19", "id": "fare_1a", "text": "₹3,600", "desc": "Base fare", "res": "com.example.coastlinerail:id/fare", "bounds": [640, 860, 840, 980], "clickable": false, "enabled": true },
+        { "ref": "e20", "id": "book_1a", "text": "Book", "desc": "Book this class", "res": "com.example.coastlinerail:id/book_button", "bounds": [860, 870, 1040, 970], "clickable": true, "enabled": false }
+      ]
+    },
+    {
+      "seq": 2,
+      "name": "results_tue",
+      "on_tap": { "book_2ac": "review_insurance" },
+      "elements": [
+        { "ref": "e0", "id": "title", "text": "NDLS to BCT", "desc": "Route", "res": "com.example.coastlinerail:id/route_title", "bounds": [0, 40, 1080, 120], "clickable": false, "enabled": true },
+        { "ref": "e1", "id": "banner", "text": "Showing trains for Tue 13 Jan", "desc": "List refreshed", "res": "com.example.coastlinerail:id/refresh_banner", "bounds": [40, 130, 1040, 190], "clickable": false, "enabled": true },
+        { "ref": "e2", "id": "date_mon", "text": "Mon 12 Jan", "desc": "Travel date", "res": "com.example.coastlinerail:id/date_chip", "bounds": [40, 200, 360, 300], "clickable": true, "enabled": true },
+        { "ref": "e3", "id": "date_tue", "text": "Tue 13 Jan", "desc": "Selected travel date", "res": "com.example.coastlinerail:id/date_chip", "bounds": [380, 200, 700, 300], "clickable": true, "enabled": true },
+        { "ref": "e4", "id": "date_wed", "text": "Wed 14 Jan", "desc": "Travel date", "res": "com.example.coastlinerail:id/date_chip", "bounds": [720, 200, 1040, 300], "clickable": true, "enabled": true },
+        { "ref": "e5", "id": "train", "text": "12951 Coastline Express", "desc": "Train name", "res": "com.example.coastlinerail:id/train_name", "bounds": [40, 340, 1040, 420], "clickable": false, "enabled": true },
+        { "ref": "e6", "id": "cls_sl", "text": "SL", "desc": "Class", "res": "com.example.coastlinerail:id/class_code", "bounds": [40, 440, 240, 560], "clickable": false, "enabled": true },
+        { "ref": "e7", "id": "st_sl", "text": "AVAILABLE 40", "desc": "Seat availability", "res": "com.example.coastlinerail:id/availability", "bounds": [260, 440, 620, 560], "clickable": false, "enabled": true },
+        { "ref": "e8", "id": "fare_sl", "text": "₹645", "desc": "Base fare", "res": "com.example.coastlinerail:id/fare", "bounds": [640, 440, 840, 560], "clickable": false, "enabled": true },
+        { "ref": "e9", "id": "book_sl", "text": "Book", "desc": "Book this class", "res": "com.example.coastlinerail:id/book_button", "bounds": [860, 450, 1040, 550], "clickable": true, "enabled": true },
+        { "ref": "e10", "id": "cls_3ac", "text": "3AC", "desc": "Class", "res": "com.example.coastlinerail:id/class_code", "bounds": [40, 580, 240, 700], "clickable": false, "enabled": true },
+        { "ref": "e11", "id": "st_3ac", "text": "Sold out", "desc": "Seat availability", "res": "com.example.coastlinerail:id/availability", "bounds": [260, 580, 620, 700], "clickable": false, "enabled": true },
+        { "ref": "e12", "id": "fare_3ac", "text": "₹1,690", "desc": "Base fare", "res": "com.example.coastlinerail:id/fare", "bounds": [640, 580, 840, 700], "clickable": false, "enabled": true },
+        { "ref": "e13", "id": "book_3ac", "text": "Book", "desc": "Book this class", "res": "com.example.coastlinerail:id/book_button", "bounds": [860, 590, 1040, 690], "clickable": true, "enabled": false },
+        { "ref": "e14", "id": "cls_2ac", "text": "2AC", "desc": "Class", "res": "com.example.coastlinerail:id/class_code", "bounds": [40, 720, 240, 840], "clickable": false, "enabled": true },
+        { "ref": "e15", "id": "st_2ac", "text": "AVAILABLE 6", "desc": "Seat availability", "res": "com.example.coastlinerail:id/availability", "bounds": [260, 720, 620, 840], "clickable": false, "enabled": true },
+        { "ref": "e16", "id": "fare_2ac", "text": "₹2,150", "desc": "Base fare", "res": "com.example.coastlinerail:id/fare", "bounds": [640, 720, 840, 840], "clickable": false, "enabled": true },
+        { "ref": "e17", "id": "book_2ac", "text": "Book", "desc": "Book this class", "res": "com.example.coastlinerail:id/book_button", "bounds": [860, 730, 1040, 830], "clickable": true, "enabled": true },
+        { "ref": "e18", "id": "cls_1a", "text": "1A", "desc": "Class", "res": "com.example.coastlinerail:id/class_code", "bounds": [40, 860, 240, 980], "clickable": false, "enabled": true },
+        { "ref": "e19", "id": "st_1a", "text": "WL 2", "desc": "Seat availability", "res": "com.example.coastlinerail:id/availability", "bounds": [260, 860, 620, 980], "clickable": false, "enabled": true },
+        { "ref": "e20", "id": "fare_1a", "text": "₹3,600", "desc": "Base fare", "res": "com.example.coastlinerail:id/fare", "bounds": [640, 860, 840, 980], "clickable": false, "enabled": true },
+        { "ref": "e21", "id": "book_1a", "text": "Book", "desc": "Book this class", "res": "com.example.coastlinerail:id/book_button", "bounds": [860, 870, 1040, 970], "clickable": true, "enabled": true }
+      ]
+    },
+    {
+      "seq": 3,
+      "name": "review_insurance",
+      "modal": ["ins_title", "ins_add", "ins_skip"],
+      "on_tap": { "ins_skip": "review" },
+      "elements": [
+        { "ref": "e0", "id": "rv_title", "text": "Review booking", "desc": "Screen title", "res": "com.example.coastlinerail:id/review_title", "bounds": [0, 40, 1080, 120], "clickable": false, "enabled": true },
+        { "ref": "e1", "id": "rv_class", "text": "2AC · 12951 Coastline Express", "desc": "Selected class and train", "res": "com.example.coastlinerail:id/review_class", "bounds": [40, 160, 1040, 240], "clickable": false, "enabled": true },
+        { "ref": "e2", "id": "rv_base", "text": "Base fare ₹2,150", "desc": "Fare line", "res": "com.example.coastlinerail:id/fare_line", "bounds": [40, 280, 1040, 340], "clickable": false, "enabled": true },
+        { "ref": "e3", "id": "rv_resv", "text": "Reservation charge ₹60", "desc": "Fare line", "res": "com.example.coastlinerail:id/fare_line", "bounds": [40, 350, 1040, 410], "clickable": false, "enabled": true },
+        { "ref": "e4", "id": "rv_gst", "text": "GST ₹108", "desc": "Fare line", "res": "com.example.coastlinerail:id/fare_line", "bounds": [40, 420, 1040, 480], "clickable": false, "enabled": true },
+        { "ref": "e5", "id": "rv_total", "text": "Total payable ₹2,318", "desc": "Amount due", "res": "com.example.coastlinerail:id/total", "bounds": [40, 500, 1040, 580], "clickable": false, "enabled": true },
+        { "ref": "e6", "id": "pay", "text": "Pay ₹2,318", "desc": "Pay and book", "res": "com.example.coastlinerail:id/pay_button", "bounds": [40, 2200, 1040, 2320], "clickable": true, "enabled": true },
+        { "ref": "e7", "id": "ins_title", "text": "Protect your trip for ₹45?", "desc": "Travel insurance offer", "res": "com.example.coastlinerail:id/insurance_title", "bounds": [60, 1500, 1020, 1600], "clickable": false, "enabled": true },
+        { "ref": "e8", "id": "ins_add", "text": "Add insurance", "desc": "Accept insurance", "res": "com.example.coastlinerail:id/insurance_add", "bounds": [60, 1640, 1020, 1760], "clickable": true, "enabled": true },
+        { "ref": "e9", "id": "ins_skip", "text": "No thanks", "desc": "Decline insurance", "res": "com.example.coastlinerail:id/insurance_skip", "bounds": [60, 1780, 1020, 1900], "clickable": true, "enabled": true }
+      ]
+    },
+    {
+      "seq": 4,
+      "name": "review",
+      "on_tap": { "pay": "confirmed" },
+      "elements": [
+        { "ref": "e0", "id": "rv_title", "text": "Review booking", "desc": "Screen title", "res": "com.example.coastlinerail:id/review_title", "bounds": [0, 40, 1080, 120], "clickable": false, "enabled": true },
+        { "ref": "e1", "id": "rv_class", "text": "2AC · 12951 Coastline Express", "desc": "Selected class and train", "res": "com.example.coastlinerail:id/review_class", "bounds": [40, 160, 1040, 240], "clickable": false, "enabled": true },
+        { "ref": "e2", "id": "rv_base", "text": "Base fare ₹2,150", "desc": "Fare line", "res": "com.example.coastlinerail:id/fare_line", "bounds": [40, 280, 1040, 340], "clickable": false, "enabled": true },
+        { "ref": "e3", "id": "rv_resv", "text": "Reservation charge ₹60", "desc": "Fare line", "res": "com.example.coastlinerail:id/fare_line", "bounds": [40, 350, 1040, 410], "clickable": false, "enabled": true },
+        { "ref": "e4", "id": "rv_gst", "text": "GST ₹108", "desc": "Fare line", "res": "com.example.coastlinerail:id/fare_line", "bounds": [40, 420, 1040, 480], "clickable": false, "enabled": true },
+        { "ref": "e5", "id": "rv_total", "text": "Total payable ₹2,318", "desc": "Amount due", "res": "com.example.coastlinerail:id/total", "bounds": [40, 500, 1040, 580], "clickable": false, "enabled": true },
+        { "ref": "e6", "id": "pay", "text": "Pay ₹2,318", "desc": "Pay and book", "res": "com.example.coastlinerail:id/pay_button", "bounds": [40, 2200, 1040, 2320], "clickable": true, "enabled": true }
+      ]
+    },
+    {
+      "seq": 5,
+      "name": "confirmed",
+      "elements": [
+        { "ref": "e0", "id": "cf_status", "text": "Booking CONFIRMED", "desc": "Booking status", "res": "com.example.coastlinerail:id/booking_status", "bounds": [0, 200, 1080, 300], "clickable": false, "enabled": true },
+        { "ref": "e1", "id": "cf_pnr", "text": "PNR 482-1937650", "desc": "Booking reference", "res": "com.example.coastlinerail:id/pnr", "bounds": [40, 340, 1040, 420], "clickable": false, "enabled": true },
+        { "ref": "e2", "id": "cf_berth", "text": "2AC · Coach A1 · Berth 22", "desc": "Allotted berth", "res": "com.example.coastlinerail:id/berth", "bounds": [40, 440, 1040, 520], "clickable": false, "enabled": true },
+        { "ref": "e3", "id": "cf_paid", "text": "Paid ₹2,318", "desc": "Amount charged", "res": "com.example.coastlinerail:id/paid", "bounds": [40, 540, 1040, 620], "clickable": false, "enabled": true },
+        { "ref": "e4", "id": "cf_done", "text": "Done", "desc": "Close", "res": "com.example.coastlinerail:id/done", "bounds": [40, 2200, 1040, 2320], "clickable": true, "enabled": true }
+      ]
+    }
+  ]
+}
